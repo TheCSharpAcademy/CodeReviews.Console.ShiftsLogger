@@ -1,0 +1,6 @@
+@ShiftsLogger_Api_HostAddress = http://localhost:5134
+
+GET {{ShiftsLogger_Api_HostAddress}}/shifts/
+Accept: application/json
+
+###

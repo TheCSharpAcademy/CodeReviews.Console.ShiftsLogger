@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ShiftsLogger.Api/ShiftsLogger.Api.csproj" />
+  <Properties Name="SolutionProperties">
+    <Property Name="WorkspaceFolder" Value="ShiftsLogger.Api\bin" />
+  </Properties>
+</Solution>
