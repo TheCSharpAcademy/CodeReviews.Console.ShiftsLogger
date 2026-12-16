@@ -1,4 +1,4 @@
-﻿namespace ShiftsLogger.Api.Data;
+﻿namespace ShiftsLogger.Api.Models;
 
 public class Worker
 {

@@ -22,7 +22,7 @@ namespace ShiftsLogger.Api.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ShiftsLogger.Api.Data.Shift", b =>
+            modelBuilder.Entity("ShiftsLogger.Api.Models.Shift", b =>
                 {
                     b.Property<int>("ShiftId")
                         .ValueGeneratedOnAdd()
@@ -30,14 +30,11 @@ namespace ShiftsLogger.Api.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ShiftId"));
 
-                    b.Property<DateOnly>("Date")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("EndTime")
+                        .HasColumnType("datetime2");
 
-                    b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time");
-
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("WorkerId")
                         .HasColumnType("int");
@@ -49,7 +46,7 @@ namespace ShiftsLogger.Api.Data.Migrations
                     b.ToTable("Shifts");
                 });
 
-            modelBuilder.Entity("ShiftsLogger.Api.Data.Worker", b =>
+            modelBuilder.Entity("ShiftsLogger.Api.Models.Worker", b =>
                 {
                     b.Property<int>("WorkerId")
                         .ValueGeneratedOnAdd()
@@ -66,9 +63,9 @@ namespace ShiftsLogger.Api.Data.Migrations
                     b.ToTable("Workers");
                 });
 
-            modelBuilder.Entity("ShiftsLogger.Api.Data.Shift", b =>
+            modelBuilder.Entity("ShiftsLogger.Api.Models.Shift", b =>
                 {
-                    b.HasOne("ShiftsLogger.Api.Data.Worker", "Worker")
+                    b.HasOne("ShiftsLogger.Api.Models.Worker", "Worker")
                         .WithMany("Shifts")
                         .HasForeignKey("WorkerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -77,7 +74,7 @@ namespace ShiftsLogger.Api.Data.Migrations
                     b.Navigation("Worker");
                 });
 
-            modelBuilder.Entity("ShiftsLogger.Api.Data.Worker", b =>
+            modelBuilder.Entity("ShiftsLogger.Api.Models.Worker", b =>
                 {
                     b.Navigation("Shifts");
                 });

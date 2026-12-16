@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ShiftsLogger.Api.Models;
 
 namespace ShiftsLogger.Api.Data;
 
 public class ShiftsDbContext(DbContextOptions<ShiftsDbContext> options) : DbContext(options)
 {
-    DbSet<Shift> Shifts { get; set; } = null!;
-    DbSet<Worker> Workers { get; set; } = null!;
+    public DbSet<Shift> Shifts { get; set; } = null!;
+    public DbSet<Worker> Workers { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
