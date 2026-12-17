@@ -1,4 +1,4 @@
-﻿using ShiftsLogger.Api.Models;
+﻿using ShiftsLogger.Models;
 using System.Net.Http.Json;
 
 namespace ShitfsLogger.Console.Clients;

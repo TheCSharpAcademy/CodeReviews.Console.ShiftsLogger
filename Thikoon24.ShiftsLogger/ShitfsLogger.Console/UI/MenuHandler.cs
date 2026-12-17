@@ -1,4 +1,4 @@
-﻿using ShiftsLogger.Api.Models;
+﻿using ShiftsLogger.Models;
 using ShitfsLogger.Console.Clients;
 using ShitfsLogger.Console.Helpers;
 using ShitfsLogger.Console.UI.Enums;
