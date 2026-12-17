@@ -18,8 +18,4 @@
     <ProjectReference Include="..\ShiftsLogger.Api\ShiftsLogger.Api.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="UI\Enums\" />
-  </ItemGroup>
-
 </Project>
