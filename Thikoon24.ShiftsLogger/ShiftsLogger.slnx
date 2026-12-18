@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ShiftsLogger.Api/ShiftsLogger.Api.csproj" />
+  <Project Path="ShitfsLogger.Console.Tests/ShitfsLogger.Console.Tests.csproj" />
+  <Project Path="ShitfsLogger.Console/ShitfsLogger.Console.csproj" Id="7ebbaeef-3af3-44d8-9065-4c9cd31de934" />
+  <Properties Name="SolutionProperties">
+    <Property Name="WorkspaceFolder" Value="ShiftsLogger.Api\bin" />
+  </Properties>
+</Solution>
