@@ -17,5 +17,9 @@
 	<ItemGroup>
 		<None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
-	
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="ShitfsLogger.Console.Tests" />
+	</ItemGroup>
+
 </Project>
