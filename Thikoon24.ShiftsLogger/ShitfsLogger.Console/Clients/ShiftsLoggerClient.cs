@@ -112,4 +112,11 @@ internal class ShiftsLoggerClient(HttpClient client) : IShiftLoggerClient
 
         return await response.Content.ReadFromJsonAsync<Worker>();
     }
+
+    public async Task<bool> WorkerNameAlreadyExistsAsync(string name, int? exceptWorkerId = null)
+    {
+        var workers = await GetWorkersAsync();
+
+        return workers.Any(worker => worker.WorkerId != exceptWorkerId && string.Equals(worker.Name.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase));
+    }
 }

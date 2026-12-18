@@ -20,8 +20,18 @@ public class ShiftLoggerService(ShiftsDbContext dbContext) : IShiftLoggerService
             return (shift, $"Worker with id {shift.WorkerId} does not exist.");
         }
 
+        shift.ShiftDate = shift.StartTime.Date;
+
+        var duplicate = await _dbContext.Shifts.AnyAsync(existing => existing.WorkerId == shift.WorkerId && existing.ShiftDate == shift.ShiftDate);
+
+        if (duplicate)
+        {
+            return (shift, "A shift for this worker already exists on this date.");
+        }
+
         _dbContext.Shifts.Add(shift);
         await _dbContext.SaveChangesAsync();
+
         return (shift, null);
     }
 
@@ -102,8 +112,18 @@ public class ShiftLoggerService(ShiftsDbContext dbContext) : IShiftLoggerService
             return (shift, $"Worker with id {shift.WorkerId} does not exist.");
         }
 
+        shift.ShiftDate = shift.StartTime.Date;
+
+        var duplicate = await _dbContext.Shifts.AnyAsync(existing => existing.ShiftId != shiftId && existing.WorkerId == shift.WorkerId && existing.ShiftDate == shift.ShiftDate);
+
+        if (duplicate)
+        {
+            return (shift, "A shift for this worker already exists on this date.");
+        }
+
         _dbContext.Entry(savedShift).CurrentValues.SetValues(shift);
         await _dbContext.SaveChangesAsync();
+
         return (savedShift, null);
     }
 

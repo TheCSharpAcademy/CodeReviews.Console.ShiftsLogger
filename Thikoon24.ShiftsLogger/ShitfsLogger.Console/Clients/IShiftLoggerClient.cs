@@ -14,4 +14,5 @@ internal interface IShiftLoggerClient
     public Task<Worker?> GetWorkerByIdAsync(int workerId);
     public Task<Worker?> UpdateWorkerAsync(int workerId, Worker worker);
     public Task<bool> DeleteWorkerAsync(int workerId);
+    public Task<bool> WorkerNameAlreadyExistsAsync(string name, int? exceptWorkerId = null);
 }

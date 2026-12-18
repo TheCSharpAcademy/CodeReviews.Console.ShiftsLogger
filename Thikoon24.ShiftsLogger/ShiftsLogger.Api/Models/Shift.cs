@@ -7,4 +7,5 @@ public class Shift
     public Worker? Worker { get; set; }
     public DateTime StartTime { get; set; }
     public DateTime EndTime { get; set; }
+    public DateTime ShiftDate { get; set; }
 }

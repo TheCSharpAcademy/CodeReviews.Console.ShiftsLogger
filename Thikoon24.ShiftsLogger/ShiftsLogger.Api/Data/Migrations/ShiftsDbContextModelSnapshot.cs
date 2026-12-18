@@ -33,6 +33,9 @@ namespace ShiftsLogger.Api.Data.Migrations
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("ShiftDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
@@ -41,9 +44,28 @@ namespace ShiftsLogger.Api.Data.Migrations
 
                     b.HasKey("ShiftId");
 
-                    b.HasIndex("WorkerId");
+                    b.HasIndex("WorkerId", "ShiftDate")
+                        .IsUnique();
 
                     b.ToTable("Shifts");
+
+                    b.HasData(
+                        new
+                        {
+                            ShiftId = 1,
+                            EndTime = new DateTime(2026, 12, 1, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            ShiftDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartTime = new DateTime(2026, 12, 1, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkerId = 1
+                        },
+                        new
+                        {
+                            ShiftId = 2,
+                            EndTime = new DateTime(2026, 12, 1, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            ShiftDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            StartTime = new DateTime(2026, 12, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            WorkerId = 2
+                        });
                 });
 
             modelBuilder.Entity("ShiftsLogger.Api.Models.Worker", b =>
@@ -56,11 +78,26 @@ namespace ShiftsLogger.Api.Data.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("WorkerId");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Workers");
+
+                    b.HasData(
+                        new
+                        {
+                            WorkerId = 1,
+                            Name = "Alex Morgan"
+                        },
+                        new
+                        {
+                            WorkerId = 2,
+                            Name = "Sam Taylor"
+                        });
                 });
 
             modelBuilder.Entity("ShiftsLogger.Api.Models.Shift", b =>

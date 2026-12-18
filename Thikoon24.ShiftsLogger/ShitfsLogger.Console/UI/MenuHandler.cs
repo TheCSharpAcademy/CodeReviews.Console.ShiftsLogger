@@ -63,6 +63,7 @@ internal class MenuHandler(IShiftLoggerClient client)
                     await DeleteShiftMenuAsync();
                     break;
                 case ShiftMenuOptions.Back:
+                    AnsiConsole.Clear();
                     return;
             }
         }
@@ -86,14 +87,16 @@ internal class MenuHandler(IShiftLoggerClient client)
         do
         {
             startTime = UserInput.GetValidDateTimeInput("Enter the start of the shift:");
-            if(startTime == null)
+            if (startTime == null)
             {
+                AnsiConsole.Clear();
                 return;
             }
 
             endTime = UserInput.GetValidDateTimeInput("Enter the end of the shift:");
-            if(endTime == null)
+            if (endTime == null)
             {
+                AnsiConsole.Clear();
                 return;
             }
 
@@ -110,6 +113,14 @@ internal class MenuHandler(IShiftLoggerClient client)
             StartTime = startTime.Value,
             EndTime = endTime.Value
         };
+
+        var existingShifts = await _client.GetShiftsAsync();
+
+        if (existingShifts.Any(existing => existing.WorkerId == shift.WorkerId && existing.StartTime.Date == shift.StartTime.Date))
+        {
+            UserInput.ShowError("This worker already has a shift on that date.");
+            return;
+        }
 
         var createdShift = await _client.CreateShiftAsync(shift);
 
@@ -186,7 +197,7 @@ internal class MenuHandler(IShiftLoggerClient client)
         while (!finishedEditing)
         {
             AnsiConsole.Clear();
-            AnsiConsole.MarkupLine($"[cyan]Selected Shift: \nWorker: {shift.Worker?.Name ?? "Unknown Worker"}, Shift Start: {shift.StartTime}, Shift End: {shift.StartTime}\n[/]");
+            AnsiConsole.MarkupLine($"[cyan]Selected Shift: \nWorker: {selection.Worker.Name}, Shift Start: {shift.StartTime}, Shift End: {shift.StartTime}\n[/]");
             AnsiConsole.MarkupLine($"[cyan]Modified Shift: \nWorker: {selectedWorker.Name}, Shift Start: {newStartTime}, Shift End: {newEndTime}\n[/]");
 
             var input = UserInput.GetMenuOption<UpdateMenuOptions>("Select a field to modify:");
@@ -199,13 +210,13 @@ internal class MenuHandler(IShiftLoggerClient client)
                     do
                     {
                         var start = UserInput.GetValidDateTimeInput("Enter the start of the shift:");
-                        if(start == null)
+                        if (start == null)
                         {
                             break;
                         }
 
                         var end = UserInput.GetValidDateTimeInput("Enter the end of the shift:");
-                        if(end == null)
+                        if (end == null)
                         {
                             break;
                         }
@@ -227,19 +238,27 @@ internal class MenuHandler(IShiftLoggerClient client)
                     finishedEditing = true;
                     break;
                 case UpdateMenuOptions.Cancel:
+                    AnsiConsole.Clear();
                     return;
             }
+        }
 
-            var updatedShift = await _client.UpdateShiftAsync(shift.ShiftId, shift);
+        var existingShifts = await _client.GetShiftsAsync();
 
-            if (updatedShift != null)
-            {
-                UserInput.ShowSuccess($"Successfully updated shift for worker {selectedWorker.Name} from {newStartTime} to {newEndTime}.");
-            }
-            else
-            {
-                UserInput.ShowError("Failed to update shift. Please try again.");
-            }
+        if (existingShifts.Any(existing => existing.ShiftId != shift.ShiftId && existing.WorkerId == selectedWorker.WorkerId && existing.StartTime.Date == newStartTime.Date))
+        {
+            UserInput.ShowError("This worker already has a shift on that date.");
+        }
+
+        var updatedShift = await _client.UpdateShiftAsync(shift.ShiftId, shift);
+
+        if (updatedShift != null)
+        {
+            UserInput.ShowSuccess($"Successfully updated shift for worker {selectedWorker.Name} from {newStartTime} to {newEndTime}.");
+        }
+        else
+        {
+            UserInput.ShowError("Failed to update shift. Please try again.");
         }
     }
 
@@ -309,6 +328,7 @@ internal class MenuHandler(IShiftLoggerClient client)
                     await DeleteWorkerMenuAsync();
                     break;
                 case WorkerMenuOptions.Back:
+                    AnsiConsole.Clear();
                     return;
             }
         }
@@ -320,6 +340,13 @@ internal class MenuHandler(IShiftLoggerClient client)
 
         if (name is null)
         {
+            AnsiConsole.Clear();
+            return;
+        }
+
+        if (await _client.WorkerNameAlreadyExistsAsync(name))
+        {
+            UserInput.ShowError($"A worker named '{name}' already exists.");
             return;
         }
 
@@ -372,6 +399,13 @@ internal class MenuHandler(IShiftLoggerClient client)
 
         if (name is null)
         {
+            AnsiConsole.Clear();
+            return;
+        }
+
+        if (await _client.WorkerNameAlreadyExistsAsync(name, worker.WorkerId))
+        {
+            UserInput.ShowError($"A worker named '{name}' already exists.");
             return;
         }
 
